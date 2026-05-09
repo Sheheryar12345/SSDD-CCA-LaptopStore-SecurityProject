@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TechZone Premium Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background:#f1f3f6;
+}
+
+/* NAVBAR */
+.navbar {
+    background:#1f3b73;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:white;
+}
+
+.logo { font-size:22px; font-weight:600; }
+
+.search {
+    width:300px;
+    padding:10px;
+    border-radius:25px;
+    border:none;
+    outline:none;
+}
+
+/* LOGIN */
+.login-box {
+    width:350px;
+    margin:25px auto;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    text-align:center;
+}
+
+.login-box input {
+    width:90%;
+    padding:10px;
+    margin-bottom:10px;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+/* 🔥 HERO SECTION */
+.hero {
+    height:350px;
+    background:
+        linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)),
+        url("https://images.unsplash.com/photo-1517336714731-489689fd1ca8");
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+}
+
+.hero-content {
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+.hero h1 {
+    font-size:42px;
+    margin:0;
+}
+
+.sub {
+    margin:10px 0;
+    font-size:16px;
+}
+
+.highlight {
+    font-size:18px;
+    color:#ffd700;
+    margin-bottom:15px;
+}
+
+.cta {
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    background:#1f3b73;
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.cta:hover {
+    background:#3b82f6;
+    transform:scale(1.05);
+}
+
+@keyframes fadeIn {
+    from { opacity:0; transform:translateY(20px); }
+    to { opacity:1; transform:translateY(0); }
+}
+
+/* PRODUCTS */
+.container {
+    padding:30px;
+    max-width:1200px;
+    margin:auto;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap:25px;
+}
+
+/* CARD */
+.card {
+    background:white;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    display:flex;
+    flex-direction:column;
+    height:100%;
+}
+
+/* IMAGE */
+.image-box img {
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+/* CONTENT */
+.content {
+    padding:15px;
+    display:flex;
+    flex-direction:column;
+    flex-grow:1;
+}
+
+.name { min-height:40px; font-weight:500; }
+.specs { min-height:30px; font-size:12px; color:#777; }
+.rating { min-height:20px; color:gold; }
+.price { min-height:25px; font-weight:600; }
+
+/* BUTTON */
+.btn {
+    margin-top:auto;
+    background:#1f3b73;
+    color:white;
+    border:none;
+    padding:10px;
+    width:100%;
+    border-radius:25px;
+    cursor:pointer;
+}
+
+.btn:hover { background:#3b82f6; }
+.out { background:gray; }
+
+/* FOOTER */
+.footer {
+    background:#1f3b73;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">💻 TechZone</div>
+    <input class="search" placeholder="Search laptops...">
+</div>
+
+<!-- LOGIN -->
+<div class="login-box">
+<h2>Login</h2>
+<form action="http://127.0.0.1:5000/login" method="POST">
+<input name="username" placeholder="Username"><br>
+<input name="password" placeholder="Password"><br>
+<button class="btn">Login</button>
+</form>
+</div>
+
+<!-- 🔥 HERO -->
+<div class="hero">
+    <div class="hero-content">
+        <h1>Unleash Performance</h1>
+        <p class="sub">High-performance laptops for gaming, business & creativity</p>
+        <p class="highlight">⚡ Up to <b>30% OFF</b> on selected laptops</p>
+        <button class="cta">Shop Now</button>
+    </div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="container">
+<h2>Featured Products</h2>
+
+<div class="grid">
+
+<!-- PRODUCT CARDS -->
+
+<div class="card">
+<div class="image-box">
+<img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8">
+</div>
+<div class="content">
+<div class="name">Gaming Laptop RTX</div>
+<div class="specs">16GB RAM • 512GB SSD</div>
+<div class="rating">★★★★★</div>
+<div class="price">Rs.150,000</div>
+<form action="http://127.0.0.1:5000/buy" method="POST">
+<input type="hidden" name="item" value="Gaming Laptop">
+<button class="btn">Add To Cart</button>
+</form>
+</div>
+</div>
+
+<div class="card">
+<div class="image-box">
+<img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853">
+</div>
+<div class="content">
+<div class="name">UltraBook Slim</div>
+<div class="specs">8GB RAM • 256GB SSD</div>
+<div class="rating">★★★★☆</div>
+<div class="price">Rs.120,000</div>
+<form action="http://127.0.0.1:5000/buy" method="POST">
+<input type="hidden" name="item" value="UltraBook">
+<button class="btn">Add To Cart</button>
+</form>
+</div>
+</div>
+
+<div class="card">
+<div class="image-box">
+<img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7">
+</div>
+<div class="content">
+<div class="name">Business Laptop</div>
+<div class="specs">8GB RAM • 512GB SSD</div>
+<div class="rating">★★★☆☆</div>
+<div class="price">Rs.95,000</div>
+<button class="btn out">Out of Stock</button>
+</div>
+</div>
+
+<div class="card">
+<div class="image-box">
+<img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45">
+</div>
+<div class="content">
+<div class="name">MacBook Pro</div>
+<div class="specs">M3 Chip • 16GB RAM</div>
+<div class="rating">★★★★★</div>
+<div class="price">Rs.350,000</div>
+<form action="http://127.0.0.1:5000/buy" method="POST">
+<input type="hidden" name="item" value="MacBook">
+<button class="btn">Add To Cart</button>
+</form>
+</div>
+</div>
+
+<div class="card">
+<div class="image-box">
+<img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea">
+</div>
+<div class="content">
+<div class="name">Mini PC</div>
+<div class="specs">16GB RAM • 1TB SSD</div>
+<div class="rating">★★★★☆</div>
+<div class="price">Rs.200,000</div>
+<button class="btn">Add To Cart</button>
+</div>
+</div>
+
+<div class="card">
+<div class="image-box">
+<img src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04">
+</div>
+<div class="content">
+<div class="name">Gaming Monitor</div>
+<div class="specs">144Hz • 27 inch</div>
+<div class="rating">★★★★★</div>
+<div class="price">Rs.55,000</div>
+<button class="btn">Add To Cart</button>
+</div>
+</div>
+
+<div class="card">
+<div class="image-box">
+<img src="https://images.unsplash.com/photo-1587202372616-b43abea06c2a">
+</div>
+<div class="content">
+<div class="name">Mechanical Keyboard</div>
+<div class="specs">RGB • Blue Switch</div>
+<div class="rating">★★★★☆</div>
+<div class="price">Rs.15,000</div>
+<button class="btn">Add To Cart</button>
+</div>
+</div>
+
+<div class="card">
+<div class="image-box">
+<img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7">
+</div>
+<div class="content">
+<div class="name">Wireless Mouse</div>
+<div class="specs">Ergonomic • Silent</div>
+<div class="rating">★★★★☆</div>
+<div class="price">Rs.5,000</div>
+<button class="btn">Add To Cart</button>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- REVIEWS -->
+<div class="login-box">
+<h2>Customer Reviews</h2>
+<form action="http://127.0.0.1:5000/reviews" method="POST">
+<input name="content" placeholder="Write review">
+<button class="btn">Post</button>
+</form>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+© 2025 TechZone Laptop Store
+</div>
+
+</body>
+</html>
